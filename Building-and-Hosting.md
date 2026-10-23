@@ -32,7 +32,6 @@ Build does the following:
 
 - Point the web server's document root at `<repo>/www/`, **never** at `<repo>/`. Otherwise `server.config.json` gets exposed.
 - The server must support **HTTP range requests, including multiple ranges per request**. Tested with Caddy.
-- **Stop the web server during a build**: build overwrites entries in place.
 - Players add the repo using the URL of `www/`, e.g. `https://mods.example.com/`.
 
 Example Caddyfile:
