@@ -20,7 +20,7 @@ pamm is an ARMA 3 mod manager for communities that host their own mods. An admin
 mkdir repos && cd repos
 pamm_cli init                 # creates <repo name>/
 cd <repo name>
-pamm_cli add-pack             # creates <pack>/addons and <pack>/mpmissions
+pamm_cli pack add             # creates <pack>/addons and <pack>/mpmissions
 cp -r /path/to/@ace <pack>/addons/
 pamm_cli build                # writes www/
 # serve <repo>/www/ over HTTP, give players the URL

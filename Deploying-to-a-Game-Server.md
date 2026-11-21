@@ -20,13 +20,14 @@ pamm_cli deploy <pack>
 ## What it does
 
 1. **Links the repo**: `<server_dir>/pamm/<repo name>` → repo root. `<repo name>` is `name` from `repo.config.json`.
-2. **Resolves addons**: the pack's non-optional addons plus all parent packs' non-optional addons.
+2. **Resolves addons**: the pack's non-optional addons plus all parent packs' non-optional addons. [Workshop addons](Packs-and-Addons#workshop-addons) are loaded from the repo too, like every other addon.
 3. **Links keys**: every `@addon/keys/*.bikey` → `<server_dir>/keys/`. Existing links with the same name are replaced. Old keys are **not** removed.
 4. **Links missions**: removes every symlink in `<server_dir>/mpmissions/` that points into this repo, then links all files from `<pack>/mpmissions/` and from parent packs. Missions not managed by pamm are left alone.
 5. **Builds the mod parameter**, with paths relative to `server_dir`:
    ```
    "-mod=pamm/<repo name>/<pack>/addons/@ace;pamm/<repo name>/core/addons/@cba_a3"
    ```
+   If the pack has `enabled_cdlc`, its folder (e.g. `gm`) is appended.
 6. **Renders script templates**. Each output file is overwritten and made executable.
 7. **Runs `post_deploy_commands`** in order. It stops at the first one that fails.
 8. If `file_owner_uid` or `file_group_gid` is set (Unix), it sets ownership on the created links and scripts.

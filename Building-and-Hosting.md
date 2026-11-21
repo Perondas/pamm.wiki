@@ -13,8 +13,8 @@ pamm_cli build --silent         # minimal output
 ```
 
 Build does the following:
-1. Links (or copies) `<pack>/addons/` and `<pack>/pack.config.json` into `www/<pack>/`.
-2. Indexes every `@` addon (cached in `<pack>/addons/.cache/`, keyed on size and mtime) and writes `www/<pack>/indexes/`.
+1. Links (or copies) `<pack>/addons/` and `<pack>/pack.config.json` into `www/<pack>/`. [Workshop addons](Packs-and-Addons#workshop-addons) are left out.
+2. Indexes every `@` addon (cached in `<pack>/addons/.cache/`, keyed on size and mtime) and writes `www/<pack>/indexes/`, again without workshop addons.
 3. Syncs the `addons` list in `pack.config.json` with the folders on disk.
 4. Publishes `repo.config.json`, `version.pamm` and `media/`.
 5. Removes stale entries from `www/`: deleted packs, deleted files, v1 leftovers.
@@ -49,5 +49,6 @@ mods.example.com {
 |---|---|
 | Clients say the remote is outdated or not rebuilt | Run `pamm_cli build` after the migration. |
 | Addon missing on clients | Folder name doesn't start with `@`, or you didn't rebuild. |
+| Players can't launch, "Could not find addon ... (workshop item ...)" | They haven't subscribed to a workshop addon yet, or Steam hasn't finished downloading it. Syncing lists the links. |
 | Index seems wrong | `pamm_cli build --force-refresh`. |
 | 404 on addon files | The web server isn't following symlinks: enable it or use `--copy`. |

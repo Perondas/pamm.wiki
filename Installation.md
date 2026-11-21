@@ -8,7 +8,7 @@ Download from [GitHub Releases](https://github.com/Perondas/pamm/releases).
 | Windows | `.zip` | bundle |
 
 - The CLI binary is `pamm_cli`.
-- Admins need the CLI: `init`, `add-pack`, `build` and `deploy` are CLI-only.
+- Admins need the CLI: `init`, `pack add`, `build` and `deploy` are CLI-only.
 - Run `pamm_cli --help` or `pamm_cli <command> --help` for flags. The `.deb` and `.rpm` packages also install man pages.
 
 ## Building from source
